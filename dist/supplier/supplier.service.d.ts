@@ -1,0 +1,44 @@
+/// <reference types="multer" />
+import { Model } from 'mongoose';
+import { Supplier, SupplierDocument } from './supplier.schema';
+import { CategoryDocument } from '../category/category.schema';
+import { SubcategoryDocument } from '../subcategory/subcategory.schema';
+import { CreateSupplierDto } from './dto/create-supplier.dto';
+import { UpdateSupplierDto } from './dto/update-supplier.dto';
+import { UserType } from 'src/users/types/user';
+import { S3Service } from 'src/s3/s3.service';
+import { userDocument } from 'src/users/users.schema';
+import { DealDocument } from 'src/deal/deal.schema';
+import { QuoteRequestDocument } from './quoteRequest.schema';
+import { MailService } from 'src/mail/mail.service';
+import { CreateQuoteRequestDto } from './dto/create-quote-request.dto';
+import { ProductDocument } from 'src/product/schemas/product.schema';
+import { SectionDocument } from 'src/product/schemas/section.schema';
+export declare class SupplierService {
+    private supplierModel;
+    private categoryModel;
+    private subcategoryModel;
+    private userModel;
+    private dealModel;
+    private readonly s3Service;
+    private quoteRequestModel;
+    private productModel;
+    private sectionModel;
+    private readonly mailService;
+    private readonly logger;
+    constructor(supplierModel: Model<SupplierDocument>, categoryModel: Model<CategoryDocument>, subcategoryModel: Model<SubcategoryDocument>, userModel: Model<userDocument>, dealModel: Model<DealDocument>, s3Service: S3Service, quoteRequestModel: Model<QuoteRequestDocument>, productModel: Model<ProductDocument>, sectionModel: Model<SectionDocument>, mailService: MailService);
+    create(createSupplierDto: CreateSupplierDto): Promise<Supplier>;
+    findAll(): Promise<Supplier[]>;
+    findOne(id: string): Promise<Supplier>;
+    findByName(name: string): Promise<Supplier>;
+    findBySlug(slug: string): Promise<Supplier>;
+    update(id: string, updateSupplierDto: UpdateSupplierDto, user: UserType): Promise<Supplier>;
+    remove(id: string): Promise<Supplier>;
+    uploadSupplierImage(image: Express.Multer.File[], user: UserType, supplierId: string, imageType: 'logo' | 'banner'): Promise<any>;
+    deleteSupplierImage(user: UserType, supplierId: string, imageType: 'logo' | 'banner'): Promise<any>;
+    attachUserToSupplier(userId: string, supplierId: string): Promise<Supplier>;
+    detachUserFromSupplier(supplierId: string): Promise<Supplier>;
+    createQuoteRequest(createQuoteRequestDto: CreateQuoteRequestDto): Promise<any>;
+    updateDraftStatus(id: string, isDraft: boolean): Promise<Supplier>;
+    checkExpiringSuppliersAndSendNotifications(): Promise<void>;
+}
